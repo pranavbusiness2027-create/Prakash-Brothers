@@ -1,0 +1,22 @@
+# Render Blueprint: New > Blueprint > pick your repo. You fill in the secret values in the dashboard.
+services:
+  - type: web
+    name: factory-erp
+    runtime: docker
+    plan: starter            # free plans sleep when idle; use a paid plan for a business system
+    region: singapore        # closest Render region to India
+    healthCheckPath: /healthz
+    autoDeploy: false        # deploy deliberately, not on every commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false          # paste your Supabase/Neon connection string
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_TEMPLATE
+        value: invoice_document
+      - key: BACKUP_DIR
+        value: /tmp/backups

@@ -1,0 +1,7 @@
+**/node_modules
+**/.env
+**/backups
+prototype
+tests
+docs
+*.zip
